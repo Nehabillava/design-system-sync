@@ -127,11 +127,11 @@ function toRgba(hex) {
 // Turn each elevation into one CSS box-shadow value (layers "0", "1" are joined with commas).
 function buildElevations(elevation) {
   const layerToCss = (l) =>
-    `${l.type.$value === 'innerShadow' ? 'inset ' : ''}${l.x.$value}px ${l.y.$value}px ` +
-    `${l.blur.$value}px ${l.spread.$value}px ${toRgba(l.color.$value)}`;
+    `${l.type === 'innerShadow' ? 'inset ' : ''}${l.x}px ${l.y}px ` +
+    `${l.blur}px ${l.spread}px ${toRgba(l.color)}`;
   const out = {};
-  for (const [name, group] of Object.entries(elevation)) {
-    const layers = group.color ? [group] : Object.keys(group).sort().map((k) => group[k]);
+  for (const [name, token] of Object.entries(elevation)) {
+    const layers = Array.isArray(token.$value) ? token.$value : [token.$value];
     out[name] = { $value: layers.map(layerToCss).join(', '), $type: 'shadow-css' };
   }
   return out;
