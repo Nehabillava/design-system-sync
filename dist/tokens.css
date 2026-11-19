@@ -196,7 +196,7 @@
   --cg-space-1600: 64px;
   --cg-space-2000: 80px;
   --cg-space-2700: 108px;
-  --cg-color-brand-primary: var(--cg-palette-primary-500);
+  --cg-color-brand-primary: var(--cg-palette-primary-600);
   --cg-color-brand-secondary: var(--cg-palette-secondary-600);
   --cg-color-brand-tertiary: var(--cg-palette-tertiary-500);
   --cg-color-brand-on-primary: var(--cg-palette-primary-100);
